@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বেৰোজগাৰ ৰেষ্টুৰেণ্ট - Menu & Billing</title>
+    <style>
+        :root {
+            --primary: #ff4757;
+            --secondary: #2ed573;
+            --dark: #2f3542;
+            --light: #f1f2f6;
+            --gold: #ffa502;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            padding-bottom: 120px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #ff6b81);
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            margin: 20px 0 10px 0;
+            color: var(--dark);
+            border-left: 4px solid var(--primary);
+            padding-left: 10px;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .location-btn {
+            background-color: white;
+            border: 2px solid #ddd;
+            padding: 12px 5px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .location-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .menu-category {
+            background-color: white;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-info {
+            flex: 1;
+            padding-right: 10px;
+        }
+
+        .item-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .item-price {
+            color: var(--primary);
+            font-weight: bold;
+            margin-top: 4px;
+        }
+
+        .item-note {
+            font-size: 11px;
+            color: #777;
+            margin-top: 3px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            background-color: var(--light);
+            border-radius: 30px;
+            padding: 3px;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background-color: white;
+            color: var(--dark);
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .qty-btn:active {
+            transform: scale(0.9);
+        }
+
+        .qty-val {
+            width: 30px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .footer-bill {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: white;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            z-index: 100;
+        }
+
+        .bill-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bill-label {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .bill-amount {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .order-btn {
+            background: linear-gradient(135deg, var(--secondary), #26af5f);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(46, 213, 115, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .order-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>বেৰোজগাৰ ৰেষ্টুৰেণ্ট</h1>
+        <p>আপোনাৰ সোৱাদ, আমাৰ দায়িত্ব!</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Location Selection -->
+        <div class="section-title">আপোনাৰ বহা ঠাই বাছক (Select Location)</div>
+        <div class="location-grid">
+            <div class="location-btn active" onclick="selectLocation('H1')">H1</div>
+            <div class="location-btn" onclick="selectLocation('H2')">H2</div>
+            <div class="location-btn" onclick="selectLocation('H3')">H3</div>
+            <div class="location-btn" onclick="selectLocation('U1')">U1</div>
+            <div class="location-btn" onclick="selectLocation('U2')">U2</div>
+        </div>
+
+        <!-- Menu Section -->
+        <div class="section-title">আমাক অৰ্ডাৰ দিয়ক (Our Menu)</div>
+        
+        <div class="menu-category" id="menu-container">
+            <!-- Items will be generated by Javascript -->
+        </div>
+
+    </div>
+
+    <!-- Floating Footer for Live Billing -->
+    <div class="footer-bill">
+        <div class="bill-details">
+            <span class="bill-label">মুঠ বিল (Total Amount)</span>
+            <span class="bill-amount">₹<span id="total-price">0</span></span>
+        </div>
+        <button class="order-btn" onclick="sendOrder()">Order Now ➔</button>
+    </div>
+
+    <script>
+        // আপোনাৰ WhatsApp নম্বৰ যোগ কৰা হৈছে
+        const WHATSAPP_NUMBER = "919864917668"; 
+
+        let selectedLocation = 'H1';
+        const cart = {};
+
+        // গোটেই মেনু কাৰ্ড আৰু দামসমূহ
+        const menuItems = [
+            { id: 'item1', name: 'চাহ (Tea)', price: 10, category: 'Drinks' },
+            { id: 'item2', name: 'কফি (Coffee)', price: 30, category: 'Drinks' },
+            { id: 'item3', name: 'পকোৰী (Pakori)', price: 50, category: 'Snacks' },
+            { id: 'item4', name: 'চিকেন পকোৰা (Chicken Pakora)', price: 100, category: 'Chicken' },
+            { id: 'item5', name: 'চিকেন ড্ৰাই ফ্ৰাই (Chicken Dry Fry)', price: 150, category: 'Chicken' },
+            { id: 'item6', name: 'চিকেন ফ্ৰাইড ৰাইচ (Chicken Fried Rice)', price: 150, category: 'Chicken' },
+            { id: 'item7', name: 'চিকেন চাওমিন (Chicken Chowmein)', price: 150, category: 'Chicken' },
+            { id: 'item8', name: 'ভেজেটেবল চাওমিন (Veg Chowmein)', price: 100, category: 'Veg' },
+            { id: 'item9', name: 'ভেজেটেবল ফ্ৰাইড ৰাইচ (Veg Fried Rice)', price: 100, category: 'Veg' },
+            { id: 'item10', name: 'পনীৰ চাওমিন (Paneer Chowmein)', price: 130, category: 'Paneer' },
+            { id: 'item11', name: 'পনীৰ ফ্ৰাইড ৰাইচ (Paneer Fried Rice)', price: 130, category: 'Paneer' },
+            { id: 'item12', name: 'পনীৰ পকোৰা (Paneer Pakora)', price: 80, category: 'Paneer' },
+            { id: 'item13', name: 'এগ চাওমিন (Egg Chowmein)', price: 120, category: 'Egg' },
+            { id: 'item14', name: 'এগ ফ্ৰাইড ৰাইচ (Egg Fried Rice)', price: 120, category: 'Egg' },
+            { id: 'item15', name: 'মিক্স চাওমিন (Mix Chowmein)', price: 170, category: 'Mix' },
+            { id: 'item16', name: 'মিক্স ফ্ৰাইড ৰাইচ (Mix Fried Rice)', price: 170, category: 'Mix' },
+            { id: 'item17', name: 'বইল চিকেন (Boiled Chicken)', price: 185, category: 'Special', note: '*অৰ্ডাৰ কৰিবলৈ আগতীয়াকৈ ক’ব লাগিব (Advance order only)' }
+        ];
+
+        // মেনু জেনৰেট কৰা
+        const menuContainer = document.getElementById('menu-container');
+        menuItems.forEach(item => {
+            cart[item.id] = 0; 
+            
+            const itemHTML = `
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name"></div>
+                        <div class="item-price">₹</div>
+                        </div>` : ''}
+                    </div>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="updateQty('', -1)">-</button>
+                        <div class="qty-val" id="qty-">0</div>
+                        <button class="qty-btn" onclick="updateQty('', 1)">+</button>
+                    </div>
+                </div>
+            `;
+            menuContainer.innerHTML += itemHTML;
+        });
+
+        function selectLocation(loc) {
+            selectedLocation = loc;
+            document.querySelectorAll('.location-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.innerText === loc) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function updateQty(itemId, change) {
+            let currentQty = cart[itemId];
+            currentQty += change;
+            if (currentQty < 0) currentQty = 0;
+            
+            cart[itemId] = currentQty;
+            document.getElementById(`qty-`).innerText = currentQty;
+            
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            let total = 0;
+            menuItems.forEach(item => {
+                total += cart[item.id] * item.price;
+            });
+            document.getElementById('total-price').innerText = total;
+        }
+
+        function sendOrder() {
+            let total = 0;
+            let orderText = `*নতুন অৰ্ডাৰ - বেৰোজগাৰ ৰেষ্টুৰেণ্ট* 🍔\n`;
+            orderText += `--------------------------------\n`;
+            orderText += `📍 *বহিব লগা স্থান:* \n`;
+            orderText += `--------------------------------\n`;
+
+            let hasItems = false;
+            menuItems.forEach(item => {
+                const qty = cart[item.id];
+                if (qty > 0) {
+                    hasItems = true;
+                    const itemTotal = qty * item.price;
+                    total += itemTotal;
+                    orderText += `▪️  x  = ₹\n`;
+                }
+            });
+
+            if (!hasItems) {
+                alert("অনুগ্ৰহ কৰি অতি কমেও এটা বস্তু মেনুৰ পৰা বাছি লওক!");
+                return;
+            }
+
+            orderText += `--------------------------------\n`;
+            orderText += `💰 *মুঠ বিল:* ₹\n`;
+            orderText += `--------------------------------\n`;
+            orderText += `ধন্যবাদ! আপোনাৰ অৰ্ডাৰটো অতি সোনকালে প্ৰস্তুত কৰা হ’ব।`;
+
+            const encodedText = encodeURIComponent(orderText);
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=&text=`;
+
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
